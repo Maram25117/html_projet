@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Les bases du HTML</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="html">
+<div class="progress" id="progress"></div>
+<nav class="top"><div class="wrap">
+<a class="brand" href="index.html">Web<span>Bases</span></a>
+<ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="html.html" class="actif">HTML</a></li>
+<li><a href="css.html">CSS</a></li>
+<li><a href="javascript.html">JavaScript</a></li>
+</ul>
+</div></nav>
+<div class="wrap">
+<header class="hero"><h1>Les bases du HTML</h1><p>HTML construit la structure d'une page web. Ici, vous manipulez chaque notion en direct.</p></header>
+<div class="sommaire"><a href="#intro">C'est quoi ?</a><a href="#structure">Structure</a><a href="#balises">Explorateur de balises</a><a href="#editeur">Exemple complet</a><a href="#quiz-zone">Quiz</a></div>
+<main>
+<section class="lecon" id="intro"><h2>C'est quoi le HTML ?</h2>
+<p><strong>HTML</strong> signifie <strong>HyperText Markup Language</strong> : un langage de balises. On entoure le contenu avec des balises pour dire ce que c'est (titre, paragraphe, lien...).</p>
+<pre class="code"><span class="h">&lt;p&gt;</span>Bonjour<span class="h">&lt;/p&gt;</span></pre>
+<p><code>&lt;p&gt;</code> est la balise ouvrante, « Bonjour » le contenu et <code>&lt;/p&gt;</code> la balise fermante.</p>
+<div class="astuce">💡 Une balise fermante commence toujours par un <code>/</code>.</div></section>
+
+<section class="lecon" id="structure"><h2>La structure d'une page</h2>
+<p>Toute page HTML est un emboîtement de balises :</p>
+<div class="demo"><div class="arbre"><b>&lt;html&gt;</b>
+<div class="arbre"><b>&lt;head&gt;</b> : infos invisibles (titre de l'onglet, polices...)</div>
+<div class="arbre"><b>&lt;body&gt;</b> : tout ce qu'on voit à l'écran</div></div></div>
+<pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;&lt;title&gt;Ma page&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;Le contenu visible&lt;/body&gt;
+&lt;/html&gt;</pre></section>
+
+<section class="lecon" id="balises"><h2>Explorateur de balises</h2>
+<p>Cliquez sur une balise pour voir son code et son rendu.</p>
+<div class="ctrl" id="chips-b"></div>
+<div class="apercu" id="ap-b"></div>
+<pre class="code" id="code-b"></pre></section>
+
+<section class="lecon" id="editeur"><h2>Exemple complet</h2>
+<p>Voici un petit code HTML et le résultat qu'il affiche dans le navigateur.</p>
+<div class="split"><pre class="code" style="margin:0">&lt;h1&gt;Mon titre&lt;/h1&gt;
+&lt;p&gt;Un texte avec un &lt;strong&gt;mot important&lt;/strong&gt;.&lt;/p&gt;
+&lt;a href="#"&gt;Un lien&lt;/a&gt;</pre>
+<div class="apercu" style="margin-top:0"><h1>Mon titre</h1><p>Un texte avec un <strong>mot important</strong>.</p><a href="#">Un lien</a></div></div></section>
+
+<section id="quiz-zone">
+<div class="quiz-start" id="btn-start"><h2>Prêt à tester vos connaissances ?</h2><p>5 questions, avec un indice pour chacune.</p><button class="btn" onclick="lancerQuiz(questions)">Start Quiz</button></div>
+<div id="quiz"></div></section>
+</main>
+<div class="pager"><a href="index.html">← Accueil</a><a href="css.html">Cours CSS →</a></div>
+</div>
+<footer>WebBases · Apprendre le Web simplement</footer>
+<script src="quiz.js"></script>
+<script>
+const balises = {
+    h1: '<h1>Un grand titre</h1>',
+    p: '<p>Un paragraphe de texte.</p>',
+    a: '<a href="https://developer.mozilla.org">Un lien</a>',
+    ul: '<ul>\n  <li>Pomme</li>\n  <li>Banane</li>\n</ul>',
+    button: '<button>Un bouton</button>',
+    strong: '<p>Un mot <strong>important</strong></p>'
+};
+creerChips('chips-b', Object.keys(balises), nom => {
+    el('ap-b').innerHTML = balises[nom];
+    el('code-b').textContent = balises[nom];
+});
+
+
+const questions = [
+    { question: "Que signifie HTML ?", options: ["HyperText Markup Language", "High Tech Modern Language", "HyperTool Making Links"], correcte: 0, indice: "Le H est pour HyperText et le M pour Markup (balisage)." },
+    { question: "Quelle balise crée le titre principal d'une page ?", options: ["&lt;p&gt;", "&lt;h1&gt;", "&lt;title&gt;"], correcte: 1, indice: "La lettre h vient de « heading » (en-tête)." },
+    { question: "Quelle balise crée un lien ?", options: ["&lt;a&gt;", "&lt;link&gt;", "&lt;img&gt;"], correcte: 0, indice: "Elle porte la première lettre de l'alphabet (anchor)." },
+    { question: "Quelle balise affiche une image ?", options: ["&lt;picture&gt;", "&lt;image&gt;", "&lt;img&gt;"], correcte: 2, indice: "C'est « image » abrégé en 3 lettres." },
+    { question: "Où se place le contenu visible de la page ?", options: ["Dans &lt;head&gt;", "Dans &lt;body&gt;", "Dans &lt;title&gt;"], correcte: 1, indice: "Ce mot veut dire « corps » en anglais." }
+];
+</script>
+</body>
+</html>

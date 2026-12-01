@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Les bases de JavaScript</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="js">
+<div class="progress" id="progress"></div>
+<nav class="top"><div class="wrap">
+<a class="brand" href="index.html">Web<span>Bases</span></a>
+<ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="html.html">HTML</a></li>
+<li><a href="css.html">CSS</a></li>
+<li><a href="javascript.html" class="actif">JavaScript</a></li>
+</ul>
+</div></nav>
+<div class="wrap">
+<header class="hero"><h1>Les bases de JavaScript</h1><p>JavaScript rend la page vivante. Cliquez, jouez et observez : tout s'exécute en direct.</p></header>
+<div class="sommaire"><a href="#variables">Variables</a><a href="#fonctions">Fonctions</a><a href="#clics">Événements</a><a href="#jeu">Conditions</a><a href="#quiz-zone">Quiz</a></div>
+<main>
+<section class="lecon" id="variables"><h2>Les variables</h2>
+<p>Une variable est une boîte qui contient une valeur. Voici un exemple et ce qu'il affiche dans la console.</p>
+<pre class="code">let nom = "Sara";
+let age = 20;
+console.log("Bonjour " + nom + ", " + age + " ans");</pre>
+<div class="out">&gt; Bonjour Sara, 20 ans</div>
+<div class="astuce">💡 <code>let</code> crée une variable modifiable, <code>const</code> une valeur qui ne change pas.</div></section>
+
+<section class="lecon" id="fonctions"><h2>Les fonctions</h2>
+<p>Une fonction est un bloc de code réutilisable. Choisissez une opération pour l'appeler avec 6 et 3 :</p>
+<div class="ctrl" id="chips-op"></div>
+<div class="out" id="out-f"></div>
+<pre class="code">function calculer(a, b, op) {
+  if (op === "+") return a + b;
+  if (op === "-") return a - b;
+  if (op === "×") return a * b;
+  return a / b;
+}</pre></section>
+
+<section class="lecon" id="clics"><h2>Réagir aux événements</h2>
+<p>JavaScript écoute les actions de l'utilisateur, comme un clic sur un bouton.</p>
+<div class="demo" style="text-align:center"><div class="grand" id="cpt">0</div>
+<div class="ctrl" style="justify-content:center"><button class="chip" onclick="changer(-1)">− 1</button><button class="chip" onclick="changer(1)">+ 1</button><button class="chip" onclick="raz()">Remise à zéro</button></div></div>
+<pre class="code">let compteur = 0;
+function changer(n) {
+  compteur = compteur + n;
+  document.getElementById("cpt").textContent = compteur;
+}</pre></section>
+
+<section class="lecon" id="jeu"><h2>Les conditions : devinez le nombre</h2>
+<p>J'ai choisi un nombre entre 1 et 10. <code>if / else</code> compare votre choix au nombre secret.</p>
+<div class="ctrl" id="chips-n"></div>
+<div class="ctrl"><button class="chip" onclick="nouveau()">Nouvelle partie</button></div>
+<div class="out" id="out-j">Cliquez sur un nombre pour deviner...</div>
+<pre class="code">if (choix === secret) {
+  message = "Bravo !";
+} else if (choix &lt; secret) {
+  message = "Trop petit";
+} else {
+  message = "Trop grand";
+}</pre></section>
+
+<section id="quiz-zone">
+<div class="quiz-start" id="btn-start"><h2>Prêt à tester vos connaissances ?</h2><p>5 questions, avec un indice pour chacune.</p><button class="btn" onclick="lancerQuiz(questions)">Start Quiz</button></div>
+<div id="quiz"></div></section>
+</main>
+<div class="pager"><a href="css.html">← Cours CSS</a><a href="index.html">Accueil →</a></div>
+</div>
+<footer>WebBases · Apprendre le Web simplement</footer>
+<script src="quiz.js"></script>
+<script>
+// Fonction calculer
+function calculer(a, b, op) {
+    if (op === '+') return a + b;
+    if (op === '-') return a - b;
+    if (op === '×') return a * b;
+    return a / b;
+}
+creerChips('chips-op', ['+', '-', '×', '÷'], op => {
+    el('out-f').textContent = '> calculer(6, 3, "' + op + '") = ' + calculer(6, 3, op);
+});
+
+// Compteur
+let compteur = 0;
+function changer(n) {
+    compteur = compteur + n;
+    el('cpt').textContent = compteur;
+}
+function raz() { compteur = 0; el('cpt').textContent = 0; }
+
+// Jeu
+let secret = Math.floor(Math.random() * 10) + 1;
+function tester(choix) {
+    let message;
+    if (choix === secret) message = '🎉 Bravo, c\'était ' + secret + ' !';
+    else if (choix < secret) message = '> Trop petit, essayez encore.';
+    else message = '> Trop grand, essayez encore.';
+    el('out-j').textContent = message;
+}
+function nouveau() {
+    secret = Math.floor(Math.random() * 10) + 1;
+    el('out-j').textContent = 'Nouvelle partie : faites une proposition...';
+}
+
+for (let i = 1; i <= 10; i++) {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = i;
+    b.onclick = () => tester(i);
+    el('chips-n').appendChild(b);
+}
+
+const questions = [
+    { question: "Quel mot-clé déclare une variable modifiable ?", options: ["let", "const", "print"], correcte: 0, indice: "En anglais, ce mot veut dire « laisser » ou « soit »." },
+    { question: "Comment afficher un message dans la console ?", options: ["print('Salut')", "console.log('Salut')", "echo('Salut')"], correcte: 1, indice: "On « log » (note) un message dans la console." },
+    { question: "Quel mot-clé crée une fonction ?", options: ["func", "method", "function"], correcte: 2, indice: "C'est le mot anglais complet pour « fonction »." },
+    { question: "Quelle structure permet de tester une condition ?", options: ["if / else", "for / next", "try / stop"], correcte: 0, indice: "En français : « si ... sinon »." },
+    { question: "Quel est le résultat de 5 + 3 ?", options: ["53", "8", "15"], correcte: 1, indice: "Avec des nombres, le signe + additionne." }
+];
+</script>
+</body>
+</html>

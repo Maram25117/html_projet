@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Les bases du CSS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="css">
+<div class="progress" id="progress"></div>
+<nav class="top"><div class="wrap">
+<a class="brand" href="index.html">Web<span>Bases</span></a>
+<ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="html.html">HTML</a></li>
+<li><a href="css.html" class="actif">CSS</a></li>
+<li><a href="javascript.html">JavaScript</a></li>
+</ul>
+</div></nav>
+<div class="wrap">
+<header class="hero"><h1>Les bases du CSS</h1><p>CSS met en forme la page. Cliquez sur les options et voyez le style changer en direct.</p></header>
+<div class="sommaire"><a href="#intro">C'est quoi ?</a><a href="#selecteurs">Sélecteurs</a><a href="#labo">Padding et margin</a><a href="#flex">Flexbox</a><a href="#quiz-zone">Quiz</a></div>
+<main>
+<section class="lecon" id="intro"><h2>C'est quoi le CSS ?</h2>
+<p><strong>CSS</strong> signifie <strong>Cascading Style Sheets</strong>. Une règle choisit un élément (le sélecteur), puis lui applique des propriétés.</p>
+<pre class="code"><span class="c">selecteur</span> {
+  propriete: valeur;
+}</pre></section>
+
+<section class="lecon" id="selecteurs"><h2>Les sélecteurs</h2>
+<p>Choisissez un sélecteur : seuls les éléments concernés sont stylés.</p>
+<div class="demo" id="zone"><p>Un paragraphe</p><p class="special">Un paragraphe avec la classe « special »</p><p id="unique">Un paragraphe avec l'id « unique »</p></div>
+<div class="ctrl" id="chips-sel"></div>
+<pre class="code" id="code-sel"></pre>
+<style id="st"></style></section>
+
+<section class="lecon" id="labo"><h2>Padding et margin</h2>
+<p>Voici une boîte et le code qui la décrit. Le cadre en pointillés entoure la boîte et sa marge.</p>
+<div class="split">
+<div class="demo"><div style="outline:2px dashed var(--deep);display:flow-root"><div class="boite" style="background:#aacdff;color:var(--ink);border-radius:14px;padding:24px;margin:24px">Ma boîte</div></div></div>
+<pre class="code" style="margin:0">.boite {
+  background-color: #aacdff;
+  border-radius: 14px;
+  padding: 24px; /* à l'intérieur */
+  margin: 24px;  /* à l'extérieur */
+}</pre></div>
+<div class="astuce">💡 <strong>padding</strong> = espace à l'intérieur de la boîte, <strong>margin</strong> = espace à l'extérieur.</div></section>
+
+<section class="lecon" id="flex"><h2>Flexbox : aligner facilement</h2>
+<p><code>display: flex</code> range les éléments en ligne ou en colonne. Testez les options :</p>
+<div class="ctrl" id="chips-j"></div>
+<div class="ctrl" id="chips-d"></div>
+<div class="flexbox" id="fx"><div>1</div><div>2</div><div>3</div></div>
+<pre class="code" id="code-fx"></pre></section>
+
+<section id="quiz-zone">
+<div class="quiz-start" id="btn-start"><h2>Prêt à tester vos connaissances ?</h2><p>5 questions, avec un indice pour chacune.</p><button class="btn" onclick="lancerQuiz(questions)">Start Quiz</button></div>
+<div id="quiz"></div></section>
+</main>
+<div class="pager"><a href="html.html">← Cours HTML</a><a href="javascript.html">Cours JavaScript →</a></div>
+</div>
+<footer>WebBases · Apprendre le Web simplement</footer>
+<script src="quiz.js"></script>
+<script>
+// Sélecteurs
+creerChips('chips-sel', ['p', '.special', '#unique'], s => {
+    el('st').textContent = '#zone ' + s + '{background:var(--accent);color:var(--on);padding:6px 12px;border-radius:8px}';
+    el('code-sel').textContent = s + ' {\n  background: #2f55d4;\n  color: white;\n}';
+});
+
+// Flexbox
+let just = 'flex-start', dir = 'row';
+function flex() {
+    el('fx').style.justifyContent = just;
+    el('fx').style.flexDirection = dir;
+    el('code-fx').textContent = '.conteneur {\n  display: flex;\n  justify-content: ' + just + ';\n  flex-direction: ' + dir + ';\n}';
+}
+creerChips('chips-j', ['flex-start', 'center', 'space-between', 'flex-end'], v => { just = v; flex(); });
+creerChips('chips-d', ['row', 'column'], v => { dir = v; flex(); });
+
+const questions = [
+    { question: "Que signifie CSS ?", options: ["Computer Style Sheets", "Cascading Style Sheets", "Creative Simple Style"], correcte: 1, indice: "Le premier mot veut dire « en cascade »." },
+    { question: "Quelle propriété change la couleur du texte ?", options: ["text-color", "font-color", "color"], correcte: 2, indice: "Le mot le plus simple : « couleur » en anglais." },
+    { question: "Comment sélectionner la classe « titre » ?", options: [".titre", "#titre", "titre()"], correcte: 0, indice: "Il faut un petit symbole : le point." },
+    { question: "Quelle propriété crée un espace à l'extérieur d'un élément ?", options: ["padding", "margin", "border"], correcte: 1, indice: "Pensez aux marges d'une feuille de cahier." },
+    { question: "Quelle valeur active Flexbox ?", options: ["display: flex", "position: flex", "flex: none"], correcte: 0, indice: "La propriété qui définit le type d'affichage d'un élément." }
+];
+</script>
+</body>
+</html>
